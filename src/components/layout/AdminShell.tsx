@@ -12,11 +12,12 @@ import {
   TeamOutlined,
 } from "@ant-design/icons";
 import { useQueryClient } from "@tanstack/react-query";
-import { Button, Drawer, Grid, Layout, Menu, Typography, type MenuProps } from "antd";
+import { Button, Drawer, Layout, Menu, Typography, type MenuProps } from "antd";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import type { ReactNode } from "react";
 
+import { useIsMobile } from "@/hooks/useIsMobile";
 import { createClient } from "@/lib/supabase/client";
 import { useUiStore } from "@/stores/ui-store";
 
@@ -41,9 +42,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
   const queryClient = useQueryClient();
-  const screens = Grid.useBreakpoint();
-  // Until breakpoints are measured on the client, assume desktop.
-  const isMobile = screens.md === false;
+  const isMobile = useIsMobile();
 
   const siderCollapsed = useUiStore((s) => s.siderCollapsed);
   const setSiderCollapsed = useUiStore((s) => s.setSiderCollapsed);
@@ -153,7 +152,9 @@ export function AdminShell({ children }: { children: ReactNode }) {
             {isMobile ? null : "Sign out"}
           </Button>
         </Header>
-        <Content style={{ padding: isMobile ? 12 : 24 }}>{children}</Content>
+        <Content className="app-content" style={{ padding: isMobile ? 12 : 24 }}>
+          {children}
+        </Content>
       </Layout>
     </Layout>
   );

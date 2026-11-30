@@ -101,7 +101,7 @@ Open http://localhost:3000 and sign in with the admin account.
 ## Roadmap
 
 1. ✅ Foundation: setup, schema, admin login, layout, business settings
-2. Inventory: items, rates, stock adjustments, repairs
+2. ✅ Inventory: items, rates, stock adjustments, repairs, stock history
 3. Customers
 4. Bookings: quotation form with live availability, confirm, statuses
 5. Payments

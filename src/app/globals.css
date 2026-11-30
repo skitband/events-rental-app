@@ -25,6 +25,15 @@ body {
   margin: 0 !important;
 }
 
+.app-content a:not(.ant-btn) {
+  color: #1f6feb;
+  text-decoration: none;
+}
+
+.app-content a:not(.ant-btn):hover {
+  text-decoration: underline;
+}
+
 @media print {
   .no-print {
     display: none !important;

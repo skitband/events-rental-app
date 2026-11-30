@@ -26,4 +26,9 @@ export function formatDate(value: string | null | undefined) {
   return value ? dayjs(value).format(DATE_FORMAT) : "—";
 }
 
+/** Formats a timestamp in the business timezone, e.g. "Dec 23, 2026 2:30 PM". */
+export function formatDateTime(value: string | null | undefined) {
+  return value ? dayjs(value).tz(APP_TIMEZONE).format(`${DATE_FORMAT} h:mm A`) : "—";
+}
+
 export { dayjs };
