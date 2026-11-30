@@ -19,6 +19,7 @@ import type { ReactNode } from "react";
 
 import { useIsMobile } from "@/hooks/useIsMobile";
 import { createClient } from "@/lib/supabase/client";
+import { palette } from "@/lib/theme";
 import { useUiStore } from "@/stores/ui-store";
 
 const { Header, Sider, Content } = Layout;
@@ -68,29 +69,50 @@ export function AdminShell({ children }: { children: ReactNode }) {
 
   const menu = (
     <Menu
-      theme="dark"
+      theme="light"
       mode="inline"
       selectedKeys={[activeKey(pathname)]}
       items={items}
-      style={{ borderInlineEnd: 0 }}
+      style={{ borderInlineEnd: 0, background: "transparent", fontWeight: 500 }}
     />
   );
 
   const brand = (collapsed: boolean) => (
     <div
       style={{
-        height: 56,
+        height: 64,
         display: "flex",
         alignItems: "center",
-        padding: "0 20px",
-        color: "#fff",
-        fontWeight: 600,
-        fontSize: 16,
+        justifyContent: collapsed ? "center" : "flex-start",
+        gap: 10,
+        padding: collapsed ? 0 : "0 16px",
         whiteSpace: "nowrap",
         overflow: "hidden",
       }}
     >
-      {collapsed ? "RM" : "Rental Manager"}
+      <span
+        aria-hidden
+        style={{
+          width: 36,
+          height: 36,
+          flex: "none",
+          borderRadius: 12,
+          background: palette.blurple,
+          color: "#fff",
+          display: "grid",
+          placeItems: "center",
+          fontWeight: 700,
+          fontSize: 14,
+          letterSpacing: 0.5,
+        }}
+      >
+        RM
+      </span>
+      {!collapsed && (
+        <span style={{ color: palette.textHeader, fontWeight: 700, fontSize: 16 }}>
+          Rental Manager
+        </span>
+      )}
     </div>
   );
 
@@ -98,11 +120,18 @@ export function AdminShell({ children }: { children: ReactNode }) {
     <Layout style={{ minHeight: "100dvh" }}>
       {!isMobile && (
         <Sider
+          theme="light"
           collapsible
           collapsed={siderCollapsed}
           onCollapse={setSiderCollapsed}
-          width={220}
-          style={{ position: "sticky", top: 0, height: "100dvh", overflow: "auto" }}
+          width={232}
+          style={{
+            position: "sticky",
+            top: 0,
+            height: "100dvh",
+            overflow: "auto",
+            borderInlineEnd: `1px solid ${palette.divider}`,
+          }}
           className="no-print"
         >
           {brand(siderCollapsed)}
@@ -117,7 +146,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
           onClose={() => setMobileNavOpen(false)}
           size={260}
           closable={false}
-          styles={{ body: { padding: 0, background: "#0f172a" } }}
+          styles={{ body: { padding: 0, background: palette.bgPrimary } }}
         >
           {brand(false)}
           {menu}
@@ -134,7 +163,7 @@ export function AdminShell({ children }: { children: ReactNode }) {
             display: "flex",
             alignItems: "center",
             gap: 8,
-            borderBottom: "1px solid #eef0f4",
+            boxShadow: "0 1px 0 rgba(6, 6, 7, 0.08), 0 1px 2px rgba(6, 6, 7, 0.04)",
           }}
         >
           {isMobile && (

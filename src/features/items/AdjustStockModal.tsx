@@ -13,6 +13,7 @@ import {
   Radio,
   Tag,
   Typography,
+  theme,
 } from "antd";
 
 import { friendlyError } from "@/lib/supabase/errors";
@@ -29,11 +30,12 @@ type FormValues = {
 };
 
 function Change({ from, to }: { from: number; to: number }) {
+  const { token } = theme.useToken();
   if (from === to) return <Typography.Text>{to}</Typography.Text>;
   return (
     <Flex align="center" gap={6} wrap>
       <Typography.Text type="secondary">{from}</Typography.Text>
-      <ArrowRightOutlined style={{ fontSize: 11, color: "#94a3b8" }} />
+      <ArrowRightOutlined style={{ fontSize: 11, color: token.colorTextTertiary }} />
       <Typography.Text strong type={to < from ? "danger" : "success"}>
         {to}
       </Typography.Text>

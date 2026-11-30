@@ -1,12 +1,13 @@
 "use client";
 
-import { Badge, Flex, Progress, Tooltip, Typography } from "antd";
+import { Badge, Flex, Progress, Tooltip, Typography, theme } from "antd";
 
 import type { Item } from "./types";
 import { usableQuantity } from "./types";
 
 /** Usable vs total bar with an under-repair badge. */
 export function StockBar({ item, compact = false }: { item: Item; compact?: boolean }) {
+  const { token } = theme.useToken();
   const usable = usableQuantity(item);
   const percent = item.total_quantity ? Math.round((usable / item.total_quantity) * 100) : 0;
 
@@ -29,7 +30,7 @@ export function StockBar({ item, compact = false }: { item: Item; compact?: bool
           showInfo={false}
           size="small"
           status={item.total_quantity === 0 ? "exception" : "normal"}
-          strokeColor={percent < 50 ? "#faad14" : undefined}
+          strokeColor={percent < 50 ? token.colorWarning : undefined}
         />
       </Flex>
     </Tooltip>

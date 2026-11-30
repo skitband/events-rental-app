@@ -1,7 +1,7 @@
 "use client";
 
 import { LockOutlined, MailOutlined } from "@ant-design/icons";
-import { Alert, Button, Card, Form, Input, Typography } from "antd";
+import { Alert, Button, Card, Flex, Form, Input, Typography } from "antd";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 
@@ -38,11 +38,17 @@ export function LoginForm() {
   }
 
   return (
-    <Card style={{ width: "100%", maxWidth: 380 }}>
-      <Typography.Title level={3} style={{ marginTop: 0, marginBottom: 4 }}>
-        Rental Manager
-      </Typography.Title>
-      <Typography.Paragraph type="secondary">Sign in to continue</Typography.Paragraph>
+    <Card
+      style={{ width: "100%", maxWidth: 440, boxShadow: "0 8px 24px rgba(6, 6, 7, 0.24)" }}
+      styles={{ body: { padding: 32 } }}
+    >
+      <Flex vertical align="center" gap={4} style={{ marginBottom: 20, textAlign: "center" }}>
+        <span className="brand-tile">RM</span>
+        <Typography.Title level={3} style={{ margin: "12px 0 0" }}>
+          Welcome back!
+        </Typography.Title>
+        <Typography.Text type="secondary">Sign in to Rental Manager</Typography.Text>
+      </Flex>
 
       {error && <Alert type="error" title={error} showIcon style={{ marginBottom: 16 }} />}
 
@@ -62,7 +68,7 @@ export function LoginForm() {
           <Input.Password prefix={<LockOutlined />} autoComplete="current-password" size="large" />
         </Form.Item>
         <Button type="primary" htmlType="submit" block size="large" loading={submitting}>
-          Sign in
+          Log in
         </Button>
       </Form>
     </Card>

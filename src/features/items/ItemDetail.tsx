@@ -19,6 +19,7 @@ import {
   Tag,
   Timeline,
   Typography,
+  theme,
   type TableProps,
 } from "antd";
 import Link from "next/link";
@@ -58,6 +59,7 @@ const TIMELINE_COLORS: Record<string, string> = {
 export function ItemDetail({ id }: { id: string }) {
   const router = useRouter();
   const isMobile = useIsMobile();
+  const { token } = theme.useToken();
   const item = useItem(id);
   const history = useStockAdjustments(id);
   const allItems = useItems();
@@ -255,7 +257,7 @@ export function ItemDetail({ id }: { id: string }) {
                     </Typography.Text>
                   </Flex>
                 )}
-                strokeColor={percent < 50 ? "#faad14" : undefined}
+                strokeColor={percent < 50 ? token.colorWarning : undefined}
               />
               <Flex vertical gap={12}>
                 <Statistic title="Total owned" value={data.total_quantity} />
@@ -263,7 +265,9 @@ export function ItemDetail({ id }: { id: string }) {
                   title="Under repair"
                   value={data.under_repair_quantity}
                   styles={{
-                    content: { color: data.under_repair_quantity ? "#d48806" : undefined },
+                    content: {
+                      color: data.under_repair_quantity ? token.colorWarning : undefined,
+                    },
                   }}
                 />
               </Flex>

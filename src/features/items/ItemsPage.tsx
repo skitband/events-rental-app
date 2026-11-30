@@ -20,6 +20,7 @@ import {
   Table,
   Tag,
   Typography,
+  theme,
   type TableProps,
 } from "antd";
 import Link from "next/link";
@@ -42,6 +43,7 @@ const NO_CATEGORY = "__none__";
 
 export function ItemsPage() {
   const isMobile = useIsMobile();
+  const { token } = theme.useToken();
   const items = useItems();
 
   const [search, setSearch] = useState("");
@@ -276,8 +278,12 @@ export function ItemsPage() {
         {[
           { title: "Item types", value: stats.types },
           { title: "Total units", value: stats.total },
-          { title: "Usable units", value: stats.usable, color: "#389e0d" },
-          { title: "Under repair", value: stats.repair, color: stats.repair ? "#d48806" : undefined },
+          { title: "Usable units", value: stats.usable, color: token.colorSuccess },
+          {
+            title: "Under repair",
+            value: stats.repair,
+            color: stats.repair ? token.colorWarning : undefined,
+          },
         ].map((s) => (
           <Col key={s.title} xs={12} md={6}>
             <Card size="small">
